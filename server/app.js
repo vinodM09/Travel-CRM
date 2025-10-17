@@ -11,7 +11,8 @@ const customerRouter = require('./routes/customerRoutes')
 const allowedOrigins = [
   process.env.LOCALHOST,
   process.env.DOMAIN,
-  process.env.ADDITIONAL_DAMAIN
+  process.env.ADDITIONAL_DAMAIN,
+  process.env.ADDITIONAL_DAMAIN2
 ]
 
 app.use(
