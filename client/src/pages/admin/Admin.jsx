@@ -1,0 +1,118 @@
+import React, { useState } from "react";
+import { Outlet, NavLink } from "react-router-dom";
+import Sidebar from "./Sidebar";
+import { useAuth } from "../../context/AuthContext";
+import { toast } from "react-toastify";
+import { Link } from "react-router-dom";
+import Footer from "../../components/Footer";
+
+const AdminLayout = () => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { userInfo, logout } = useAuth();
+
+    const handleLogout = async () => {
+      try {
+        await logout();
+        toast.success("Logout successful! See you again.");
+        navigate("/", { replace: true });
+      } catch (err) {
+        console.error("Logout failed", err);
+        toast.error("Logout failed, please try again");
+      }
+    };
+
+  const navItems = [
+    { to: "/admin/dashboard", label: "Dashboard" },
+    { to: "/admin/bookings", label: "Bookings" },
+    { to: "/admin/destinations", label: "Destinations" },
+    { to: "/admin/customers", label: "Customers" },
+    { to: "/admin/agents", label: "Agents" },
+    { to: "/admin/revenue", label: "Revenue" },
+    { to: "/admin/settings", label: "Settings" },
+  ];
+
+  return (
+    <div className="flex min-h-screen bg-slate-50">
+      {/* Sidebar for desktop */}
+      <div className="hidden md:block">
+        <Sidebar />
+      </div>
+
+      {/* Mobile hamburger button */}
+{/* Mobile header with toggle */}
+<div className="md:hidden fixed top-0 left-0 w-full z-50 bg-white shadow flex items-center justify-between px-4 py-3 mb-10">
+  <div className="text-lg font-semibold text-gray-800">
+    <Link
+    to={"/"}
+    >
+          <img src="/images/travel_crm.png" alt="logo" className="h-14 w-14" />
+    </Link>
+  </div>
+
+  <button
+    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+    className="p-2 rounded-md bg-gray-200 hover:bg-gray-300 focus:outline-none"
+  >
+    {mobileMenuOpen ? (
+      <span className="text-2xl font-bold text-gray-800">&times;</span>
+    ) : (
+      <>
+        <span className="block w-6 h-0.5 bg-gray-800 mb-1"></span>
+        <span className="block w-6 h-0.5 bg-gray-800 mb-1"></span>
+        <span className="block w-6 h-0.5 bg-gray-800"></span>
+      </>
+    )}
+  </button>
+</div>
+
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-40 bg-black bg-opacity-50 flex justify-center items-start">
+          <div className="bg-white w-full p-6 pt-12 relative">
+            {/* Close button */}
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              className="absolute top-4 right-4 text-gray-700 font-bold text-2xl"
+            >
+              &times;
+            </button>
+
+            {/* Mobile menu options */}
+            <nav className="flex flex-col items-center justify-center space-y-6 mt-12">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)} // close menu on click
+                  className={({ isActive }) =>
+                    `text-lg font-semibold ${
+                      isActive
+                        ? "text-yellow-600"
+                        : "text-gray-800 hover:text-blue-500"
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+              <p className="text-gray-400">Logged in as: {userInfo.user.email}</p>
+              <button
+        onClick={handleLogout}
+        className="underline text-left mt-2"
+      >
+        Logout
+      </button>
+            </nav>
+          </div>
+        </div>
+      )}
+      {/* Main content */}
+      <main className="flex-1 p-2 md:p-10 md:ml-0">
+        <Outlet />
+        <Footer className="fixed bottom-0 left-0 w-full block md:hidden" />
+      </main>
+    </div>
+  );
+};
+
+export default AdminLayout;
