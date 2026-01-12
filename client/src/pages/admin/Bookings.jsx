@@ -13,10 +13,10 @@ const Bookings = () => (
       Bookings
     </h1>
     <div className="mb-2">
-  <p className="text-gray-600 text-sm italic">
-    *Click on username to see user details.
-  </p>
-</div>
+      <p className="text-gray-600 text-sm italic">
+        *Click on username to see user details.
+      </p>
+    </div>
 
     {/* Desktop Table */}
     <div className="hidden md:block">
@@ -35,7 +35,7 @@ const Bookings = () => (
               <td className="py-2 px-4">
                 <Link
                   to="/admin/user-details"
-                  className="hover:underline hover:text-indigo-600"
+                  className="text-blue-600 hover:underline hover:text-indigo-600"
                 >
                   {booking.name}
                 </Link>
@@ -43,13 +43,12 @@ const Bookings = () => (
               <td className="py-2 px-4">{booking.destination}</td>
               <td className="py-2 px-4">{booking.date}</td>
               <td
-                className={`py-2 px-4 font-semibold border-l ${
-                  booking.status === "Confirmed"
+                className={`py-2 px-4 font-semibold border-l ${booking.status === "Confirmed"
                     ? "text-green-600"
                     : booking.status === "Pending"
-                    ? "text-yellow-600"
-                    : "text-red-600"
-                }`}
+                      ? "text-yellow-600"
+                      : "text-red-600"
+                  }`}
               >
                 {booking.status}
               </td>
@@ -70,7 +69,7 @@ const Bookings = () => (
             <span className="font-semibold text-gray-700">Customer:</span>
             <Link
               to="/admin/user-details"
-              className="hover:underline hover:text-indigo-600"
+              className="text-blue-600 hover:underline hover:text-indigo-600"
             >
               {booking.name}
             </Link>
@@ -86,13 +85,12 @@ const Bookings = () => (
           <div className="flex justify-between">
             <span className="font-semibold text-gray-700">Status:</span>
             <span
-              className={`font-semibold ${
-                booking.status === "Confirmed"
+              className={`font-semibold ${booking.status === "Confirmed"
                   ? "text-green-600"
                   : booking.status === "Pending"
-                  ? "text-yellow-600"
-                  : "text-red-600"
-              }`}
+                    ? "text-yellow-600"
+                    : "text-red-600"
+                }`}
             >
               {booking.status}
             </span>

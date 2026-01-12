@@ -6,6 +6,9 @@ const bodyParser = require('body-parser')
 const cookieParser = require('cookie-parser')
 const userRouter = require('./routes/userRoutes')
 const customerRouter = require('./routes/customerRoutes')
+const destinationRouter = require('./routes/destinationRoutes')
+const agentRouter = require('./routes/agentRoutes')
+const bookingRouter = require('./routes/bookingRoutes')
 
 // middlewares
 const allowedOrigins = [
@@ -31,9 +34,15 @@ app.use(express.json())
 app.use(bodyParser.json())
 app.use(cookieParser())
 
+// Serve static files from uploads
+app.use('/uploads', express.static('uploads'))
+
 // routes
 app.use('/', userRouter)
 app.use('/customer', customerRouter)
+app.use('/api/destinations', destinationRouter)
+app.use('/api/agents', agentRouter)
+app.use('/api/bookings', bookingRouter)
 
 app.get('/', (req, res) => {
   res.status(200).json({

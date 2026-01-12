@@ -23,11 +23,13 @@ export const AuthProvider = ({ children }) => {
   const {
     data: userInfo,
     isSuccess,
+    isLoading,
     refetch,
   } = useQuery({
     queryKey: ["user-info"],
     queryFn: fetchCurrentUser,
     retry: false,
+    enabled: !!localStorage.getItem("token"), // Only run query if token exists
   });
 
   const logout = () => {
@@ -41,10 +43,11 @@ export const AuthProvider = ({ children }) => {
       userInfo: userInfo ?? null,
       isLoggedIn: isSuccess && !!userInfo,
       isAdmin: userInfo?.user?.role === "admin",
+      isLoading, // Expose loading state
       refetchUser: refetch,
       logout,
     }),
-    [userInfo, isSuccess, refetch]
+    [userInfo, isSuccess, isLoading, refetch]
   );
 
   return (

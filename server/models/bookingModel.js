@@ -1,25 +1,55 @@
 const mongoose = require('mongoose')
 
 const BookingSchema = new mongoose.Schema({
-    userId: { 
+    userId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'User'
+        ref: 'User',
+        required: true
     },
-    packageId: { 
+    packageId: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Package' 
+        ref: 'Package'
     },
-    bookingDate: { 
-        type: Date, 
+    destinationId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Destination'
+    },
+    assignedAgent: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Agent'
+    },
+    bookingDate: {
+        type: Date,
         default: Date.now
     },
-    status: { 
+    travelDate: {
+        type: Date
+    },
+    status: {
         type: String,
-        enum: ['pending', 'confirmed', 'cancelled'],
+        enum: ['pending', 'confirmed', 'cancelled', 'completed'],
+        default: 'pending'
+    },
+    paymentStatus: {
+        type: String,
+        enum: ['pending', 'partial', 'completed'],
         default: 'pending'
     },
     bookedPrice: {
+        type: Number,
+    },
+    numberOfTravelers: {
+        type: Number,
+        default: 1,
+        min: 1
+    },
+    specialRequests: {
+        type: String
+    },
+    createdFrom: {
         type: String,
+        enum: ['web', 'crm'],
+        default: 'web'
     }
 })
 

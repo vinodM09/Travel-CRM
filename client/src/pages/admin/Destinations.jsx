@@ -5,22 +5,22 @@ const destinations = [
   {
     name: "Jaipur",
     description: "Historic palaces, vibrant markets",
-    image: "/images/travel_crm.png"
+    image: "/images/roamly_crm_logo.png"
   },
   {
     name: "Manali",
     description: "Snow resorts, mountain trekking",
-    image: "/images/travel_crm.png"
+    image: "/images/roamly_crm_logo.png"
   },
   {
     name: "Goa",
     description: "Beaches, nightlife, spice plantations",
-    image: "/images/travel_crm.png"
+    image: "/images/roamly_crm_logo.png"
   },
   {
     name: "Andaman Islands",
     description: "Scuba diving, coral reefs",
-    image: "/images/travel_crm.png"
+    image: "/images/roamly_crm_logo.png"
   },
 ];
 

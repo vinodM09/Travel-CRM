@@ -17,7 +17,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <div className="mb-2 md:mb-0 text-gray-500">
-          &copy; {new Date().getFullYear()} by Vinod Mali. All rights reserved.
+          &copy; 2025-{new Date().getFullYear()}. All rights reserved.
         </div>
 
         {/* Release Version */}

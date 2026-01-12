@@ -14,18 +14,24 @@ const setUser = async (req, user) => {
   }
 }
 
-function authenticateToken(req, res, next) {
+const authenticateToken = async (req, res, next) => {
   const authHeader = req.headers["authorization"];
   const token = authHeader && authHeader.split(" ")[1]; // "Bearer TOKEN"
 
   if (!token) return res.status(401).json({ message: "No token provided" });
 
-  jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
-    if (err) return res.status(403).json({ message: "Invalid token" });
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    req.user = decoded; // attach decoded payload
+    const userExists = await setUser(req, decoded);
+    if (!userExists) {
+      return res.status(401).json({ message: "User belonging to this token no longer exists" });
+    }
+
     next();
-  });
+  } catch (err) {
+    return res.status(403).json({ message: "Invalid token" });
+  }
 }
 
 module.exports = authenticateToken

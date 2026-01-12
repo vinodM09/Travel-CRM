@@ -13,17 +13,7 @@ const signToken = (id) => {
 const createSendToken = (user, statusCode, res) => {
   const token = signToken(user._id)
 
-  const cookieOptions = {
-    expires: new Date(
-      Date.now() + process.env.COOKIE_EXPIRES * 24 * 60 * 60 * 1000
-    ),
-    httpOnly: true,
-    sameSite: 'none',
-    secure: process.env.NODE_ENV === 'production'
-  }
-
-  res.cookie('jwt', token, cookieOptions)
-
+  // Remove password from output
   user.password = undefined
 
   return res.status(statusCode).json({
@@ -36,33 +26,33 @@ const createSendToken = (user, statusCode, res) => {
 }
 
 exports.signup = async (req, res) => {
-    try {
-      const { name, email, password, mobile, confirmPassword } = req.body
+  try {
+    const { name, email, password, mobile, confirmPassword } = req.body
 
-      const extUser = await User.findOne({ email:email })
-      if(extUser){
-        return res.status(500).json({message: 'A user alreay exist with this email.'})
-      }
-
-      if (password !== confirmPassword) {
-        return res.status(400).json({
-          status: "Fail",
-          message: "Passwords do not match",
-        })
-      }
-
-      const newUser = await User.create({
-        name,
-        email,
-        password,
-        mobile,
-      })
-
-      createSendToken(newUser, 201, res);
-    } catch (error) {
-      res.status(500).json({ status: "Fail", message: error.message });
-      console.log(error)
+    const extUser = await User.findOne({ email: email })
+    if (extUser) {
+      return res.status(500).json({ message: 'A user alreay exist with this email.' })
     }
+
+    if (password !== confirmPassword) {
+      return res.status(400).json({
+        status: "Fail",
+        message: "Passwords do not match",
+      })
+    }
+
+    const newUser = await User.create({
+      name,
+      email,
+      password,
+      mobile,
+    })
+
+    createSendToken(newUser, 201, res);
+  } catch (error) {
+    res.status(500).json({ status: "Fail", message: error.message });
+    console.log(error)
+  }
 }
 
 exports.login = async (req, res) => {
@@ -76,7 +66,7 @@ exports.login = async (req, res) => {
         message: 'Please provide both email and Password'
       })
     }
-  
+
     const user = await User.findOne({ email }).select('+password')
 
     // if user present then compare password
@@ -95,7 +85,7 @@ exports.login = async (req, res) => {
 exports.getMe = async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('-password')
-    
+
     res.status(200).json({ status: 'success', user })
   } catch (err) {
     res.status(500).json({ status: 'error', message: err.message })
@@ -103,12 +93,7 @@ exports.getMe = async (req, res) => {
 }
 
 exports.logout = async (req, res) => {
-  res.cookie('jwt', '', {
-    // setting the cookie to empty
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    expires: new Date(0)
-  })
+  // Token removal is handled on the client side (localStorage)
   res.status(200).json({ status: 'success', message: 'Logged out' })
 }
 
@@ -202,8 +187,8 @@ exports.forgotPassword = async (req, res) => {
     expiresIn: '15m'
   })
 
-  const host = req.headers.host; // "localhost:8000" or "www.example.com"
-  const protocol = req.protocol; // "http" or "https"
+  const host = req.headers.host;
+  const protocol = req.protocol;
 
   const resetLink = `${protocol}://${host}/reset-password/${token}`;
 

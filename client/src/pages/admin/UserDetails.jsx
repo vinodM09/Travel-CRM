@@ -3,7 +3,6 @@ import React from "react";
 const userData = {
   name: "Amit Desai",
   email: "amit@example.com",
-  mobile: "9876543210",
   status: "Active",
   registeredTrips: [
     { destination: "Jaipur", date: "2025-08-20", status: "Confirmed", amount: 50000 },
@@ -16,8 +15,8 @@ const userData = {
 
 const UserDetails = () => {
   return (
-    <div className="p-1 md:p-10 mt-20 bg-slate-50 min-h-screen">
-      <h2 className="text-2xl mb-6 text-gray-800 text-center md:text-start">User Details</h2>
+    <div className="p-1 md:p-10 mt-20 md:mt-0 bg-slate-50 min-h-screen">
+      <h1 className="text-2xl mb-6 text-gray-800 text-center md:text-start">User Details</h1>
 
       {/* Basic Info */}
       <div className="bg-white rounded-2xl shadow p-6 mb-8">
@@ -25,7 +24,6 @@ const UserDetails = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <p><span className="font-medium">Name:</span> {userData.name}</p>
           <p><span className="font-medium">Email:</span> {userData.email}</p>
-          <p><span className="font-medium">Mobile:</span> {userData.mobile}</p>
           <p>
             <span className="font-medium">Status:</span>{" "}
             <span className={`font-semibold ${userData.status === "Active" ? "text-green-600" : "text-red-600"}`}>

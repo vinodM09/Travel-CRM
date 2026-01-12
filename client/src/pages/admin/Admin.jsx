@@ -9,17 +9,18 @@ import Footer from "../../components/Footer";
 const AdminLayout = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { userInfo, logout } = useAuth();
+  const ROAMLY_WEBSITE_URL = import.meta.env.VITE_ROAMLY_WEBSITE_URL;
 
-    const handleLogout = async () => {
-      try {
-        await logout();
-        toast.success("Logout successful! See you again.");
-        navigate("/", { replace: true });
-      } catch (err) {
-        console.error("Logout failed", err);
-        toast.error("Logout failed, please try again");
-      }
-    };
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast.success("Logout successful! See you again.");
+      navigate("/", { replace: true });
+    } catch (err) {
+      console.error("Logout failed", err);
+      toast.error("Logout failed, please try again");
+    }
+  };
 
   const navItems = [
     { to: "/admin/dashboard", label: "Dashboard" },
@@ -39,31 +40,31 @@ const AdminLayout = () => {
       </div>
 
       {/* Mobile hamburger button */}
-{/* Mobile header with toggle */}
-<div className="md:hidden fixed top-0 left-0 w-full z-50 bg-white shadow flex items-center justify-between px-4 py-3 mb-10">
-  <div className="text-lg font-semibold text-gray-800">
-    <Link
-    to={"/"}
-    >
-          <img src="/images/travel_crm.png" alt="logo" className="h-14 w-14" />
-    </Link>
-  </div>
+      {/* Mobile header with toggle */}
+      <div className="md:hidden fixed top-0 left-0 w-full z-50 bg-white shadow flex items-center justify-between px-4 py-3 mb-10">
+        <div className="text-lg font-semibold text-gray-800">
+          <Link
+            to={"/"}
+          >
+            <img src="/images/roamly_crm_text_l.png" alt="logo" className="h-9" />
+          </Link>
+        </div>
 
-  <button
-    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-    className="p-2 rounded-md bg-gray-200 hover:bg-gray-300 focus:outline-none"
-  >
-    {mobileMenuOpen ? (
-      <span className="text-2xl font-bold text-gray-800">&times;</span>
-    ) : (
-      <>
-        <span className="block w-6 h-0.5 bg-gray-800 mb-1"></span>
-        <span className="block w-6 h-0.5 bg-gray-800 mb-1"></span>
-        <span className="block w-6 h-0.5 bg-gray-800"></span>
-      </>
-    )}
-  </button>
-</div>
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="p-2 rounded-md bg-gray-200 hover:bg-gray-300 focus:outline-none"
+        >
+          {mobileMenuOpen ? (
+            <span className="text-2xl font-bold text-gray-800">&times;</span>
+          ) : (
+            <>
+              <span className="block w-6 h-0.5 bg-gray-800 mb-1"></span>
+              <span className="block w-6 h-0.5 bg-gray-800 mb-1"></span>
+              <span className="block w-6 h-0.5 bg-gray-800"></span>
+            </>
+          )}
+        </button>
+      </div>
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
@@ -85,23 +86,38 @@ const AdminLayout = () => {
                   to={item.to}
                   onClick={() => setMobileMenuOpen(false)} // close menu on click
                   className={({ isActive }) =>
-                    `text-lg font-semibold ${
-                      isActive
-                        ? "text-yellow-600"
-                        : "text-gray-800 hover:text-blue-500"
+                    `text-lg font-semibold ${isActive
+                      ? "text-yellow-600"
+                      : "text-gray-800 hover:text-blue-500"
                     }`
                   }
                 >
                   {item.label}
                 </NavLink>
               ))}
+
+              {/* Switch to Website - Mobile */}
+              <hr className="w-32 border-gray-300" />
+              <a
+                href={ROAMLY_WEBSITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative text-blue-600 hover:text-blue-800 font-semibold flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 hover:scale-105 p-3 rounded-lg hover:bg-blue-50"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <img src="/images/internet-61.png" alt="switch" className="w-6 h-6 flex-shrink-0" />
+                <span className="px-2.5 py-1 text-xs font-semibold bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-full shadow-sm">
+                  Live
+                </span>
+              </a>
+
               <p className="text-gray-400">Logged in as: {userInfo.user.email}</p>
               <button
-        onClick={handleLogout}
-        className="underline text-left mt-2"
-      >
-        Logout
-      </button>
+                onClick={handleLogout}
+                className="underline text-left mt-2"
+              >
+                Logout
+              </button>
             </nav>
           </div>
         </div>
