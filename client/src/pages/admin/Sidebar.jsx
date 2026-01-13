@@ -12,7 +12,7 @@ const Sidebar = () => {
     try {
       await logout();
       toast.success("Logout successful! See you again.");
-      navigate("/", { replace: true });
+      navigate("/crm", { replace: true });
     } catch (err) {
       console.error("Logout failed", err);
       toast.error("Logout failed, please try again");
@@ -20,19 +20,19 @@ const Sidebar = () => {
   };
 
   const navItems = [
-    { to: "/admin/dashboard", label: "Dashboard" },
-    { to: "/admin/bookings", label: "Bookings" },
-    { to: "/admin/destinations", label: "Destinations" },
-    { to: "/admin/customers", label: "Customers" },
-    { to: "/admin/agents", label: "Agents" },
-    { to: "/admin/revenue", label: "Revenue" },
-    { to: "/admin/settings", label: "Settings" },
+    { to: "/crm/admin/dashboard", label: "Dashboard" },
+    { to: "/crm/admin/bookings", label: "Bookings" },
+    { to: "/crm/admin/destinations", label: "Destinations" },
+    { to: "/crm/admin/customers", label: "Customers" },
+    { to: "/crm/admin/agents", label: "Agents" },
+    { to: "/crm/admin/revenue", label: "Revenue" },
+    { to: "/crm/admin/settings", label: "Settings" },
   ];
 
   return (
     <aside className="w-16 md:w-60 bg-white border-r border-gray-200 min-h-screen h-full p-3 md:p-6 flex flex-col transition-all duration-300">
       {/* Brand */}
-      <NavLink to="/admin/dashboard">
+      <NavLink to="/crm/admin/dashboard">
         <img src="/images/roamly_crm_logo.png" alt="logo" className="mb-5 w-10 md:w-[4rem]" />
       </NavLink>
 

@@ -44,7 +44,7 @@ const Destinations = () => (
           <div className="p-5 flex flex-col flex-1">
             <h3 className="text-xl font-semibold text-gray-800">{place.name}</h3>
             <p className="text-gray-600 mt-2 flex-1">{place.description}</p>
-            <Link to="/admin/analytics" className="mt-4">
+            <Link to="/crm/admin/analytics" className="mt-4">
               <button className="w-full md:w-auto px-4 py-2 bg-yellow-600 text-white text-sm rounded-lg hover:bg-yellow-700 transition">
                 Analytics
               </button>

@@ -1,5 +1,5 @@
 import './App.css'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Admin from './pages/admin/Admin'
 import Dashboard from "./pages/admin/Dashboard";
 import Bookings from "./pages/admin/Bookings";
@@ -19,25 +19,29 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public routes */}
-        <Route element={<PublicRoute />}>
-          <Route path="/" element={<Auth />} />
-          <Route path="/register" element={<Auth />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-        </Route>
+        <Route path="/" element={<Navigate to="/crm" replace />} />
 
-        {/* Protected Admin Routes */}
-        <Route element={<PrivateRoute />}>
-          <Route path="/admin" element={<Admin />}>
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="bookings" element={<Bookings />} />
-            <Route path="destinations" element={<Destinations />} />
-            <Route path="customers" element={<Customers />} />
-            <Route path="agents" element={<Agents />} />
-            <Route path="revenue" element={<Revenue />} />
-            <Route path="settings" element={<Settings />} />
-            <Route path="analytics" element={<Analytics />} />
-            <Route path="user-details" element={<UserDetails />} />
+        <Route path="crm">
+          {/* Public routes */}
+          <Route element={<PublicRoute />}>
+            <Route index element={<Auth />} />
+            <Route path="register" element={<Auth />} />
+            <Route path="forgot-password" element={<ForgotPassword />} />
+          </Route>
+
+          {/* Protected Admin Routes */}
+          <Route element={<PrivateRoute />}>
+            <Route path="admin" element={<Admin />}>
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="bookings" element={<Bookings />} />
+              <Route path="destinations" element={<Destinations />} />
+              <Route path="customers" element={<Customers />} />
+              <Route path="agents" element={<Agents />} />
+              <Route path="revenue" element={<Revenue />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="analytics" element={<Analytics />} />
+              <Route path="user-details" element={<UserDetails />} />
+            </Route>
           </Route>
         </Route>
       </Routes>

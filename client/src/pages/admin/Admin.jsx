@@ -15,7 +15,7 @@ const AdminLayout = () => {
     try {
       await logout();
       toast.success("Logout successful! See you again.");
-      navigate("/", { replace: true });
+      navigate("/crm", { replace: true });
     } catch (err) {
       console.error("Logout failed", err);
       toast.error("Logout failed, please try again");
@@ -23,13 +23,13 @@ const AdminLayout = () => {
   };
 
   const navItems = [
-    { to: "/admin/dashboard", label: "Dashboard" },
-    { to: "/admin/bookings", label: "Bookings" },
-    { to: "/admin/destinations", label: "Destinations" },
-    { to: "/admin/customers", label: "Customers" },
-    { to: "/admin/agents", label: "Agents" },
-    { to: "/admin/revenue", label: "Revenue" },
-    { to: "/admin/settings", label: "Settings" },
+    { to: "/crm/admin/dashboard", label: "Dashboard" },
+    { to: "/crm/admin/bookings", label: "Bookings" },
+    { to: "/crm/admin/destinations", label: "Destinations" },
+    { to: "/crm/admin/customers", label: "Customers" },
+    { to: "/crm/admin/agents", label: "Agents" },
+    { to: "/crm/admin/revenue", label: "Revenue" },
+    { to: "/crm/admin/settings", label: "Settings" },
   ];
 
   return (
@@ -44,7 +44,7 @@ const AdminLayout = () => {
       <div className="md:hidden fixed top-0 left-0 w-full z-50 bg-white shadow flex items-center justify-between px-4 py-3 mb-10">
         <div className="text-lg font-semibold text-gray-800">
           <Link
-            to={"/"}
+            to={"/crm/admin/dashboard"}
           >
             <img src="/images/roamly_crm_text_l.png" alt="logo" className="h-9" />
           </Link>

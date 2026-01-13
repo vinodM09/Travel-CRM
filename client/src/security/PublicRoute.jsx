@@ -19,7 +19,7 @@ const PublicRoute = () => {
   }
 
   // If user is logged in, redirect to dashboard
-  return userInfo ? <Navigate to="/admin/dashboard" replace /> : <Outlet />;
+  return userInfo ? <Navigate to="/crm/admin/dashboard" replace /> : <Outlet />;
 };
 
 export default PublicRoute;

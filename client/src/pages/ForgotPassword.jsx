@@ -13,11 +13,11 @@ const ForgotPassword = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-  
+
     try {
       // get token from localStorage
       const token = localStorage.getItem("token");
-  
+
       await axios.post(
         `${SERVER_URL}/forgot-password`,
         { email },
@@ -28,7 +28,7 @@ const ForgotPassword = () => {
           },
         }
       );
-  
+
       setSubmitted(true);
       toast.success("Check your inbox for the reset link!");
     } catch (error) {
@@ -76,7 +76,7 @@ const ForgotPassword = () => {
         )}
 
         <p className="mt-4 text-center text-sm">
-          <Link to="/" className="text-yellow-600 hover:underline">
+          <Link to="/crm" className="text-yellow-600 hover:underline">
             Back to Login
           </Link>
         </p>

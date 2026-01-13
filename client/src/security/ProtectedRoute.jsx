@@ -18,7 +18,7 @@ const PrivateRoute = () => {
     );
   }
 
-  return userInfo ? <Outlet /> : <Navigate to="/" replace />;
+  return userInfo ? <Outlet /> : <Navigate to="/crm" replace />;
 };
 
 export default PrivateRoute;

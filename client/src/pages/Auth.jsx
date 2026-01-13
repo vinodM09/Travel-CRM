@@ -55,7 +55,7 @@ const Auth = () => {
                 message: `Welcome back, ${data.user?.name || "User"}!`,
             });
             setTimeout(() => {
-                navigate("/admin/dashboard", { replace: true });
+                navigate("/crm/admin/dashboard", { replace: true });
             }, 100);
         },
         onError: (error) => {
@@ -85,7 +85,7 @@ const Auth = () => {
                 message: "Account created successfully!",
             });
             setTimeout(() => {
-                navigate("/admin", { replace: true });
+                navigate("/crm/admin", { replace: true });
                 window.location.reload();
             }, 1500);
         },
