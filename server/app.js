@@ -14,8 +14,8 @@ const bookingRouter = require('./routes/bookingRoutes')
 const allowedOrigins = [
   process.env.LOCALHOST,
   process.env.DOMAIN,
-  process.env.ADDITIONAL_DAMAIN,
-  process.env.ADDITIONAL_DAMAIN2
+  process.env.ADDITIONAL_DOMAIN,
+  process.env.ADDITIONAL_DOMAIN2
 ]
 
 app.use(
