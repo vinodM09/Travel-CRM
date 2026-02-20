@@ -270,7 +270,7 @@ const Home = () => {
                         Discover unparalleled luxury and create memories that last a lifetime
                     </p>
                     <Link
-                        to="/register"
+                        to="/destinations"
                         className="inline-block border-2 border-warmBrown text-warmBrown px-8 py-3 font-body text-sm tracking-widest uppercase refined-transition hover:bg-warmBrown hover:text-cream"
                     >
                         Get Started
